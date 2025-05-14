@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FastVLM: Blazing-Fast On-Device Vision AI by Apple</title>
+    <meta name="description" content="Discover FastVLM, Apple's revolutionary vision language model delivering up to 85x faster performance directly on your iPhone, iPad, and Mac. Experience unparalleled speed and efficiency for on-device AI.">
+    <meta name="keywords" content="fastvlm, apple, vision language model, on-device ai, efficient ai, iphone ai, mac ai, cvpr 2025, vision encoder, llm">
+    <link rel="canonical" href="https://fastvlm.site/">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TLKK596THH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-TLKK596THH');
+    </script>
+
+    <!-- Plausible Analytics -->
+    <script defer data-domain="fastvlm.site" src="https://click.pageview.click/js/script.js"></script>
+
+    <style>
+        /* 中文注释：基础样式重置与排版 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff; /* 背景色 - 白色 */
+            color: #1d1d1f; /* 主要文字颜色 - 接近黑色 */
+        }
+        .container {
+            width: 90%;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        header, footer {
+            text-align: center;
+            padding: 20px 0;
+        }
+        header h1.site-title { /* 网站标题专用 */
+            font-size: 2em;
+            color: #1d1d1f;
+            margin-bottom: 0.5em;
+        }
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+            text-align: center;
+        }
+        nav ul li {
+            display: inline;
+            margin-right: 20px;
+        }
+        nav a {
+            text-decoration: none;
+            color: #007aff; /* 链接颜色 - 苹果蓝 */
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        h1, h2, h3 {
+            color: #1d1d1f; /* 标题颜色 */
+            margin-top: 1.5em;
+            margin-bottom: 0.8em;
+        }
+        h1 { font-size: 2.8em; font-weight: 600; text-align: center; } /* 页面主标题 */
+        h2 { font-size: 2em; font-weight: 500; border-bottom: 1px solid #e5e5e5; padding-bottom: 0.3em;} /* 二级标题 */
+        h3 { font-size: 1.5em; font-weight: 500; } /* 三级标题 */
+        p, li {
+            color: #333333; /* 段落和列表项文字颜色 */
+            margin-bottom: 1em;
+        }
+        .hero {
+            background-color: #f5f5f7; /* Hero区域浅灰色背景 */
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .hero h1 {
+          font-size: 3em; /* Hero区域主标题字号加大 */
+          color: #1d1d1f;
+          margin-bottom: 0.3em;
+        }
+        .hero p {
+            font-size: 1.2em;
+            color: #555; /* Hero区域副标题颜色 */
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        section {
+            margin-bottom: 40px;
+        }
+        .example-image, .performance-chart {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            margin: 10px 0 20px;
+            display: block; /* 使图片居中 */
+            margin-left: auto;
+            margin-right: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f9f9f9; /* 表头背景色 */
+            font-weight: 600;
+        }
+        .button-link {
+            display: inline-block;
+            background-color: #007aff; /* 按钮颜色 - 苹果蓝 */
+            color: #ffffff !important; /* 按钮文字颜色 - 白色，!important确保覆盖nav a的颜色 */
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+        .button-link:hover {
+            background-color: #005bb5; /* 按钮悬停颜色 */
+            text-decoration: none;
+        }
+        footer {
+            border-top: 1px solid #e5e5e5;
+            padding-top: 20px;
+            font-size: 0.9em;
+            color: #666;
+        }
+        .footer-links a {
+            color: #007aff;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* 中文注释：特定区块微调 */
+        #advantages ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        #advantages li {
+            margin-bottom: 1.5em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="site-title">FastVLM.site</h1>
+            <nav>
+                <ul>
+                    <li><a href="#how-it-works">How it Works</a></li>
+                    <li><a href="#advantages">Advantages</a></li>
+                    <li><a href="#examples">Examples</a></li>
+                    <li><a href="#downloads">Downloads</a></li>
+                    <li><a href="#learn-more">Learn More</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <!-- 中文注释：Hero区域，网站最重要的内容展示区 -->
+            <h1>FastVLM: Experience the Speed of On-Device Vision AI</h1>
+            <p>Apple's groundbreaking Vision Language Model, running directly on your devices with up to <strong>85x faster</strong> first token generation.</p>
+        </section>
+
+        <div class="container">
+            <section id="how-it-works">
+                <h2>How Does FastVLM Work?</h2>
+                <p>FastVLM revolutionizes how devices understand visual information. It efficiently processes images, converting them into compact digital 'tokens'. These tokens are then rapidly translated into accurate text descriptions, answers, or insights by the language model component. This efficient pipeline (Image → Tokens → Language) is key to its remarkable speed and on-device capabilities.</p>
+                <!-- 中文注释：此处可以考虑放一张流程图 -->
+            </section>
+
+            <section id="advantages">
+                <h2>Core Advantages of FastVLM</h2>
+                <ul>
+                    <li>
+                        <h3>Extreme Speed</h3>
+                        <p>Witness astonishing first-token output speeds. FastVLM-0.5B is up to <strong>85x faster</strong> than LLaVA-OneVision. Our larger FastVLM-7B (utilizing Qwen2-7B LLM) outperforms models like Cambrian-1-8B by <strong>7.9x</strong> in Time-to-First-Token (TTFT) while maintaining comparable accuracy.</p>
+                    </li>
+                    <li>
+                        <h3>Compact & Efficient</h3>
+                        <p>Designed with a significantly smaller footprint, FastVLM is ideal for deployment on resource-constrained devices. For instance, the FastVLM-0.5B vision encoder is <strong>3.4x smaller</strong> than LLaVA-OneVision, making it perfect for iPhones, iPads, and Macs.</p>
+                    </li>
+                    <li>
+                        <h3>On-Device Intelligence</h3>
+                        <p>FastVLM operates directly on your Apple device, eliminating cloud dependency. This ensures your data stays private and delivers near-instantaneous responses, perfectly adapted to the iOS and macOS ecosystems for cutting-edge edge AI applications.</p>
+                    </li>
+                </ul>
+            </section>
+
+            <section id="examples">
+                <h2>See FastVLM in Action</h2>
+                <p>FastVLM excels in diverse visual understanding tasks. Here are a few examples:</p>
+                <article>
+                    <h3>Object Counting</h3>
+                    <p>Accurately count multiple objects within an image, even in cluttered scenes.</p>
+                    <!-- 中文注释：用户需要替换成实际图片路径和alt文本 -->
+                    <img src="images/fastvlm-counting-example.webp" alt="FastVLM counting objects in an image" class="example-image">
+                </article>
+                <article>
+                    <h3>Handwriting Recognition</h3>
+                    <p>Decipher handwritten text from images with impressive precision.</p>
+                    <!-- 中文注释：用户需要替换成实际图片路径和alt文本 -->
+                    <img src="images/fastvlm-handwriting-example.webp" alt="FastVLM recognizing handwritten text" class="example-image">
+                </article>
+                <article>
+                    <h3>Emoji Understanding</h3>
+                    <p>Interpret the meaning and context of emojis embedded within visual content.</p>
+                    <!-- 中文注释：用户需要替换成实际图片路径和alt文本 -->
+                    <img src="images/fastvlm-emoji-example.webp" alt="FastVLM understanding emojis in an image" class="example-image">
+                </article>
+            </section>
+
+            <section id="performance">
+                <h2>Performance: Efficiency Meets Accuracy</h2>
+                <p>FastVLM is engineered for an optimal balance between latency, model size, and accuracy. It achieves significant improvements in Time-to-First-Token (TTFT) while maintaining strong performance on key Vision Language Model benchmarks like SeedBench and MMMU. This makes it a highly practical solution for real-world applications.</p>
+                <!-- 中文注释：用户需要替换成实际性能图表图片路径和alt文本 -->
+                <img src="images/fastvlm-performance-chart.webp" alt="FastVLM accuracy vs. latency comparison chart" class="performance-chart">
+                <p><em>(Based on "Accuracy vs latency figure" from the official repository and paper findings.)</em></p>
+            </section>
+
+            <section id="use-cases">
+                <h2>Unlock New Possibilities: Application Scenarios</h2>
+                <ul>
+                    <li>
+                        <h3>Image Captioning</h3>
+                        <p>Automatically generate vivid, contextually relevant descriptions for your images.</p>
+                    </li>
+                    <li>
+                        <h3>Visual Question Answering (VQA)</h3>
+                        <p>Ask questions about an image and receive insightful answers based on its content.</p>
+                    </li>
+                    <li>
+                        <h3>Advanced Image Recognition & Analysis</h3>
+                        <p>Identify objects, text, and intricate details within images for intelligent data extraction and analysis.</p>
+                    </li>
+                </ul>
+                <p>FastVLM excels in any scenario demanding real-time interaction between visual understanding and language generation, making it ideal for assistive technologies, content creation tools, and interactive educational apps.</p>
+            </section>
+
+            <section id="downloads">
+                <h2>Get Started: FastVLM Model Downloads</h2>
+                <p>Download pre-trained FastVLM models to integrate into your projects.</p>
+                
+                <h3>PyTorch Checkpoints</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>Stage</th>
+                            <th>Download Link</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>FastVLM-0.5B</td>
+                            <td>2</td>
+                            <td><a href="https://ml-site.cdn-apple.com/datasets/fastvlm/llava-fastvithd%5F0.5b%5Fstage2.zip" class="button-link" target="_blank" rel="noopener noreferrer">Download</a></td>
+                        </tr>
+                        <tr>
+                            <td>FastVLM-0.5B</td>
+                            <td>3</td>
+                            <td><a href="https://ml-site.cdn-apple.com/datasets/fastvlm/llava-fastvithd%5F0.5b%5Fstage3.zip" class="button-link" target="_blank" rel="noopener noreferrer">Download</a></td>
+                        </tr>
+                        <tr>
+                            <td>FastVLM-1.5B</td>
+                            <td>2</td>
+                            <td><a href="https://ml-site.cdn-apple.com/datasets/fastvlm/llava-fastvithd%5F1.5b%5Fstage2.zip" class="button-link" target="_blank" rel="noopener noreferrer">Download</a></td>
+                        </tr>
+                        <tr>
+                            <td>FastVLM-1.5B</td>
+                            <td>3</td>
+                            <td><a href="https://ml-site.cdn-apple.com/datasets/fastvlm/llava-fastvithd%5F1.5b%5Fstage3.zip" class="button-link" target="_blank" rel="noopener noreferrer">Download</a></td>
+                        </tr>
+                        <tr>
+                            <td>FastVLM-7B</td>
+                            <td>2</td>
+                            <td><a href="https://ml-site.cdn-apple.com/datasets/fastvlm/llava-fastvithd%5F7b%5Fstage2.zip" class="button-link" target="_blank" rel="noopener noreferrer">Download</a></td>
+                        </tr>
+                        <tr>
+                            <td>FastVLM-7B</td>
+                            <td>3</td>
+                            <td><a href="https://ml-site.cdn-apple.com/datasets/fastvlm/llava-fastvithd%5F7b%5Fstage3.zip" class="button-link" target="_blank" rel="noopener noreferrer">Download</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Apple Silicon Compatible Models</h3>
+                <p>For convenience, pre-converted models suitable for Apple Silicon devices (iPhone, iPad, Mac) are available. We encourage developers to export the model of their choice with appropriate quantization levels following instructions in the <code>model_export</code> subfolder of the official repository.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Model Description</th>
+                            <th>Download Link</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>FastVLM-0.5B (Stage 3, fp16 optimized)</td>
+                            <!-- 中文注释：用户需要提供此Apple Silicon兼容模型的实际下载链接 -->
+                            <td><a href="#download-as-0.5b-s3-fp16" class="button-link">Download (Placeholder)</a></td>
+                        </tr>
+                        <tr>
+                            <td>FastVLM-1.5B (Stage 3, int8 optimized)</td>
+                            <!-- 中文注释：用户需要提供此Apple Silicon兼容模型的实际下载链接 -->
+                            <td><a href="#download-as-1.5b-s3-int8" class="button-link">Download (Placeholder)</a></td>
+                        </tr>
+                        <tr>
+                            <td>FastVLM-7B (Stage 3, int4 optimized)</td>
+                            <!-- 中文注释：用户需要提供此Apple Silicon兼容模型的实际下载链接 -->
+                            <td><a href="#download-as-7b-s3-int4" class="button-link">Download (Placeholder)</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+                 <p><small>For detailed instructions on model export and usage on Apple Silicon, please refer to the <code>model_export</code> and <code>app</code> subfolders in the official <a href="https://github.com/apple/ml-fastvlm" target="_blank" rel="noopener noreferrer">FastVLM GitHub repository</a>.</small></p>
+            </section>
+
+            <section id="learn-more">
+                <h2>Dive Deeper into FastVLM</h2>
+                <p>Explore the technical details, access the source code, and read the research paper to learn more about FastVLM's innovations.</p>
+                <ul>
+                    <li><a href="https://github.com/apple/ml-fastvlm" class="button-link" target="_blank" rel="noopener noreferrer">Official GitHub Repository</a></li>
+                    <li><a href="https://arxiv.org/abs/2412.13303" class="button-link" target="_blank" rel="noopener noreferrer">Read the arXiv Paper (2412.13303)</a></li>
+                    <!-- 中文注释：用户需要提供苹果研究博客文章的实际链接 -->
+                    <li><a href="#apple-research-blog" class="button-link">Apple Research Insights (Placeholder)</a></li>
+                </ul>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 fastvlm.site. All rights reserved.</p>
+            <p class="footer-links">
+                <!-- 中文注释：用户需要创建这些页面并替换链接 -->
+                <a href="#privacy">Privacy Policy</a> | <a href="#terms">Terms of Service</a>
+            </p>
+            <p>FastVLM: On-Device AI. Redefined.</p>
+        </div>
+    </footer>
+</body>
+</html> 
