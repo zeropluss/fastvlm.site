@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Implementing FastVLM in iOS Applications: A Developer's Guide</title>
+    <meta name="description" content="Learn how to integrate FastVLM models into your iOS applications. Step-by-step tutorial covering model selection, optimization, and deployment best practices.">
+    <meta name="keywords" content="fastvlm ios, mobile ai implementation, vision language models ios, apple neural engine, on-device ai">
+    <link rel="canonical" href="https://fastvlm.site/blog/implementing-fastvlm-ios-apps.html">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TLKK596THH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-TLKK596THH');
+    </script>
+
+    <!-- Plausible Analytics -->
+    <script defer data-domain="fastvlm.site" src="https://click.pageview.click/js/script.js"></script>
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            line-height: 1.7;
+            margin: 0;
+            padding: 0;
+            background-color: #FFFFFF;
+            color: #333333;
+        }
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 25px 0;
+        }
+        header {
+            background-color: #FFFFFF;
+            border-bottom: 1px solid #DDE2E6;
+            padding: 15px 0;
+        }
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1024px;
+        }
+        header h1.site-title {
+            font-size: 1.8em;
+            color: #005A9C;
+            margin: 0;
+        }
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            text-align: right;
+        }
+        nav ul li {
+            display: inline;
+            margin-left: 25px;
+        }
+        nav a {
+            text-decoration: none;
+            color: #005A9C;
+            font-weight: 500;
+        }
+        nav a:hover {
+            text-decoration: underline;
+            color: #003D6B;
+        }
+        h1, h2, h3 {
+            color: #222222;
+            margin-top: 1.8em;
+            margin-bottom: 1em;
+            font-weight: 600;
+        }
+        h1 { font-size: 2.4em; line-height: 1.3; }
+        h2 { font-size: 2.0em; border-bottom: 2px solid #005A9C; padding-bottom: 0.4em; }
+        h3 { font-size: 1.6em; color: #005A9C; }
+        
+        p, li {
+            color: #4A4A4A;
+            margin-bottom: 1.2em;
+            font-size: 1.1em;
+        }
+        strong {
+            color: #005A9C;
+        }
+        .article-meta {
+            background-color: #F4F7F9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+            color: #5F7381;
+            font-size: 0.95em;
+        }
+        .article-content {
+            margin-top: 40px;
+        }
+        .highlight-box {
+            background-color: #F0F8FF;
+            border-left: 4px solid #005A9C;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 4px;
+        }
+        .warning-box {
+            background-color: #FFF3CD;
+            border-left: 4px solid #FFC107;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 4px;
+            color: #856404;
+        }
+        .code-block {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+            overflow-x: auto;
+            font-family: 'SF Mono', 'Monaco', 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .back-to-blog {
+            margin-bottom: 30px;
+        }
+        .back-to-blog a {
+            color: #005A9C;
+            text-decoration: none;
+        }
+        .back-to-blog a:hover {
+            text-decoration: underline;
+        }
+        .step-number {
+            background-color: #005A9C;
+            color: white;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        footer {
+            background-color: #2C3E50;
+            color: #BDC3C7;
+            padding: 30px 0;
+            text-align: center;
+            font-size: 0.95em;
+        }
+        .footer-links a {
+            color: #ECF0F1;
+            text-decoration: none;
+            margin: 0 12px;
+        }
+        .footer-links a:hover {
+            text-decoration: underline;
+            color: #FFFFFF;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="site-title"><a href="../index.html" style="color: #005A9C; text-decoration: none;">FastVLM.site</a></h1>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../about.html">About</a></li>
+                    <li><a href="index.html">Blog</a></li>
+                    <li><a href="../contact.html">Contact</a></li>
+                    <li><a href="../privacy.html">Privacy</a></li>
+                    <li><a href="../terms.html">Terms</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="back-to-blog">
+                <a href="index.html">← Back to Blog</a>
+            </div>
+
+            <article class="article-content">
+                <h1>Implementing FastVLM in iOS Applications: A Developer's Guide</h1>
+                
+                <div class="article-meta">
+                    <strong>Published:</strong> January 20, 2025 | <strong>Category:</strong> Tutorials | <strong>Reading Time:</strong> 12 minutes
+                </div>
+
+                <p>Bringing FastVLM's powerful vision language capabilities to iOS applications opens up exciting possibilities for on-device AI experiences. This comprehensive guide will walk you through the entire process of integrating FastVLM models into your iOS apps, from initial setup to optimization for production deployment.</p>
+
+                <div class="highlight-box">
+                    <strong>What You'll Learn:</strong>
+                    <ul>
+                        <li>Setting up FastVLM models in iOS projects</li>
+                        <li>Choosing the right model variant for your use case</li>
+                        <li>Implementing efficient inference pipelines</li>
+                        <li>Optimizing performance and memory usage</li>
+                        <li>Best practices for production deployment</li>
+                    </ul>
+                </div>
+
+                <h2>Prerequisites and Requirements</h2>
+
+                <p>Before diving into the implementation, ensure you have the following prerequisites:</p>
+
+                <h3>Development Environment</h3>
+                <ul>
+                    <li><strong>Xcode 15.0+:</strong> Latest version with iOS 17+ SDK support</li>
+                    <li><strong>iOS Deployment Target:</strong> iOS 16.0 or later (iOS 17+ recommended)</li>
+                    <li><strong>Device Requirements:</strong> iPhone 12 or newer, iPad Air (5th gen) or newer</li>
+                    <li><strong>Memory Considerations:</strong> Minimum 6GB RAM for optimal performance</li>
+                </ul>
+
+                <h3>Technical Knowledge</h3>
+                <ul>
+                    <li>Intermediate Swift programming experience</li>
+                    <li>Familiarity with Core ML and Vision frameworks</li>
+                    <li>Understanding of iOS memory management</li>
+                    <li>Basic knowledge of machine learning concepts</li>
+                </ul>
+
+                <h2><span class="step-number">1</span>Project Setup and Dependencies</h2>
+
+                <p>Let's start by setting up a new iOS project and configuring the necessary dependencies for FastVLM integration.</p>
+
+                <h3>Creating the Xcode Project</h3>
+
+                <div class="code-block">
+// Create a new iOS project in Xcode
+// Choose "App" template
+// Language: Swift
+// Interface: SwiftUI (recommended) or UIKit
+// Minimum Deployment: iOS 16.0</div>
+
+                <h3>Adding Core ML and Vision Frameworks</h3>
+
+                <p>Add the required frameworks to your project's target:</p>
+
+                <div class="code-block">
+import Foundation
+import CoreML
+import Vision
+import UIKit
+import SwiftUI
+import Accelerate</div>
+
+                <h3>Project Configuration</h3>
+
+                <p>Update your app's capabilities in the project settings:</p>
+
+                <ul>
+                    <li>Enable "Neural Engine" in Signing & Capabilities</li>
+                    <li>Add privacy usage descriptions for camera and photo library access</li>
+                    <li>Configure memory limits appropriately for your target devices</li>
+                </ul>
+
+                <h2><span class="step-number">2</span>Model Selection and Download</h2>
+
+                <p>Choosing the right FastVLM model variant is crucial for balancing performance and resource usage in your application.</p>
+
+                <h3>Model Variants Comparison</h3>
+
+                <div class="highlight-box">
+                    <strong>FastVLM-0.5B:</strong>
+                    <ul>
+                        <li><strong>Use Cases:</strong> Basic image captioning, simple VQA tasks</li>
+                        <li><strong>Memory:</strong> ~2GB peak usage</li>
+                        <li><strong>Performance:</strong> Near real-time on iPhone 14+</li>
+                        <li><strong>Best For:</strong> Consumer apps, quick prototyping</li>
+                    </ul>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>FastVLM-1.5B:</strong>
+                    <ul>
+                        <li><strong>Use Cases:</strong> Advanced image analysis, detailed descriptions</li>
+                        <li><strong>Memory:</strong> ~4GB peak usage</li>
+                        <li><strong>Performance:</strong> 2-3 seconds inference on iPhone 15 Pro</li>
+                        <li><strong>Best For:</strong> Professional apps, content creation tools</li>
+                    </ul>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>FastVLM-7B:</strong>
+                    <ul>
+                        <li><strong>Use Cases:</strong> Complex reasoning, academic applications</li>
+                        <li><strong>Memory:</strong> ~8GB peak usage</li>
+                        <li><strong>Performance:</strong> 5-10 seconds inference on iPhone 15 Pro Max</li>
+                        <li><strong>Best For:</strong> Research apps, specialized professional tools</li>
+                    </ul>
+                </div>
+
+                <h3>Downloading and Preparing Models</h3>
+
+                <div class="code-block">
+class FastVLMModelManager {
+    private let modelURL: URL
+    private let modelVariant: FastVLMVariant
+    
+    enum FastVLMVariant {
+        case small   // 0.5B parameters
+        case medium  // 1.5B parameters
+        case large   // 7B parameters
+        
+        var modelName: String {
+            switch self {
+            case .small: return "fastvlm-0.5b-stage3"
+            case .medium: return "fastvlm-1.5b-stage3"
+            case .large: return "fastvlm-7b-stage3"
+            }
+        }
+    }
+    
+    init(variant: FastVLMVariant) {
+        self.modelVariant = variant
+        self.modelURL = Bundle.main.url(forResource: variant.modelName, 
+                                       withExtension: "mlpackage")!
+    }
+}</div>
+
+                <h2><span class="step-number">3</span>Core Implementation</h2>
+
+                <p>Now let's implement the core FastVLM functionality for image processing and text generation.</p>
+
+                <h3>FastVLM Inference Engine</h3>
+
+                <div class="code-block">
+import CoreML
+import Vision
+import UIKit
+
+class FastVLMInferenceEngine {
+    private var model: MLModel?
+    private let modelManager: FastVLMModelManager
+    
+    init(modelManager: FastVLMModelManager) {
+        self.modelManager = modelManager
+        loadModel()
+    }
+    
+    private func loadModel() {
+        do {
+            let config = MLModelConfiguration()
+            config.computeUnits = .all // Use Neural Engine + GPU + CPU
+            
+            model = try MLModel(contentsOf: modelManager.modelURL, 
+                               configuration: config)
+        } catch {
+            print("Error loading FastVLM model: \(error)")
+        }
+    }
+    
+    func processImage(_ image: UIImage, 
+                     prompt: String,
+                     completion: @escaping (Result<String, Error>) -> Void) {
+        
+        guard let model = model else {
+            completion(.failure(FastVLMError.modelNotLoaded))
+            return
+        }
+        
+        // Preprocess image
+        guard let processedImage = preprocessImage(image) else {
+            completion(.failure(FastVLMError.imageProcessingFailed))
+            return
+        }
+        
+        // Create input features
+        do {
+            let inputFeatures = try createInputFeatures(
+                image: processedImage, 
+                prompt: prompt
+            )
+            
+            // Perform inference
+            let output = try model.prediction(from: inputFeatures)
+            let result = extractTextOutput(from: output)
+            
+            DispatchQueue.main.async {
+                completion(.success(result))
+            }
+            
+        } catch {
+            DispatchQueue.main.async {
+                completion(.failure(error))
+            }
+        }
+    }
+}</div>
+
+                <h3>Image Preprocessing Pipeline</h3>
+
+                <div class="code-block">
+extension FastVLMInferenceEngine {
+    
+    private func preprocessImage(_ image: UIImage) -> CVPixelBuffer? {
+        let targetSize = CGSize(width: 448, height: 448) // FastVLM input size
+        
+        guard let resizedImage = image.resized(to: targetSize),
+              let cgImage = resizedImage.cgImage else {
+            return nil
+        }
+        
+        // Create pixel buffer
+        var pixelBuffer: CVPixelBuffer?
+        let attrs = [kCVPixelBufferCGImageCompatibilityKey: kCFBooleanTrue,
+                     kCVPixelBufferCGBitmapContextCompatibilityKey: kCFBooleanTrue]
+        
+        let status = CVPixelBufferCreate(kCFAllocatorDefault,
+                                       Int(targetSize.width),
+                                       Int(targetSize.height),
+                                       kCVPixelFormatType_32ARGB,
+                                       attrs as CFDictionary,
+                                       &pixelBuffer)
+        
+        guard status == kCVReturnSuccess, let buffer = pixelBuffer else {
+            return nil
+        }
+        
+        // Render image to pixel buffer
+        CVPixelBufferLockBaseAddress(buffer, CVPixelBufferLockFlags(rawValue: 0))
+        let context = CGContext(data: CVPixelBufferGetBaseAddress(buffer),
+                               width: Int(targetSize.width),
+                               height: Int(targetSize.height),
+                               bitsPerComponent: 8,
+                               bytesPerRow: CVPixelBufferGetBytesPerRow(buffer),
+                               space: CGColorSpaceCreateDeviceRGB(),
+                               bitmapInfo: CGImageAlphaInfo.noneSkipFirst.rawValue)
+        
+        context?.draw(cgImage, in: CGRect(origin: .zero, size: targetSize))
+        CVPixelBufferUnlockBaseAddress(buffer, CVPixelBufferLockFlags(rawValue: 0))
+        
+        return buffer
+    }
+}</div>
+
+                <h2><span class="step-number">4</span>SwiftUI Integration</h2>
+
+                <p>Let's create a user-friendly SwiftUI interface for our FastVLM-powered app.</p>
+
+                <div class="code-block">
+import SwiftUI
+import PhotosUI
+
+struct FastVLMView: View {
+    @StateObject private var viewModel = FastVLMViewModel()
+    @State private var selectedImage: UIImage?
+    @State private var prompt: String = ""
+    @State private var showingImagePicker = false
+    
+    var body: some View {
+        NavigationView {
+            VStack(spacing: 20) {
+                // Image Display
+                if let image = selectedImage {
+                    Image(uiImage: image)
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(maxHeight: 300)
+                        .cornerRadius(12)
+                } else {
+                    RoundedRectangle(cornerRadius: 12)
+                        .fill(Color.gray.opacity(0.2))
+                        .frame(height: 300)
+                        .overlay(
+                            Text("Select an image")
+                                .foregroundColor(.gray)
+                        )
+                }
+                
+                // Prompt Input
+                TextField("Enter your question about the image...", 
+                         text: $prompt, 
+                         axis: .vertical)
+                    .textFieldStyle(RoundedBorderTextFieldStyle())
+                    .lineLimit(3)
+                
+                // Action Buttons
+                HStack(spacing: 15) {
+                    Button("Select Image") {
+                        showingImagePicker = true
+                    }
+                    .buttonStyle(.bordered)
+                    
+                    Button("Analyze") {
+                        if let image = selectedImage {
+                            viewModel.analyzeImage(image, prompt: prompt)
+                        }
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(selectedImage == nil || prompt.isEmpty)
+                }
+                
+                // Results
+                if viewModel.isLoading {
+                    ProgressView("Analyzing image...")
+                        .padding()
+                } else if !viewModel.result.isEmpty {
+                    ScrollView {
+                        Text(viewModel.result)
+                            .padding()
+                            .background(Color.gray.opacity(0.1))
+                            .cornerRadius(8)
+                    }
+                }
+                
+                Spacer()
+            }
+            .padding()
+            .navigationTitle("FastVLM Demo")
+        }
+        .sheet(isPresented: $showingImagePicker) {
+            ImagePicker(image: $selectedImage)
+        }
+    }
+}
+
+class FastVLMViewModel: ObservableObject {
+    @Published var result: String = ""
+    @Published var isLoading: Bool = false
+    
+    private let inferenceEngine: FastVLMInferenceEngine
+    
+    init() {
+        let modelManager = FastVLMModelManager(variant: .medium)
+        self.inferenceEngine = FastVLMInferenceEngine(modelManager: modelManager)
+    }
+    
+    func analyzeImage(_ image: UIImage, prompt: String) {
+        isLoading = true
+        result = ""
+        
+        inferenceEngine.processImage(image, prompt: prompt) { result in
+            self.isLoading = false
+            
+            switch result {
+            case .success(let text):
+                self.result = text
+            case .failure(let error):
+                self.result = "Error: \(error.localizedDescription)"
+            }
+        }
+    }
+}</div>
+
+                <h2><span class="step-number">5</span>Performance Optimization</h2>
+
+                <p>Optimizing FastVLM performance is crucial for a smooth user experience. Here are key optimization strategies:</p>
+
+                <h3>Memory Management</h3>
+
+                <div class="code-block">
+class OptimizedFastVLMEngine {
+    private var model: MLModel?
+    private let serialQueue = DispatchQueue(label: "fastvlm.inference", qos: .userInitiated)
+    
+    // Memory monitoring
+    func checkMemoryPressure() -> Bool {
+        let info = mach_task_basic_info()
+        var count = mach_msg_type_number_t(MemoryLayout<mach_task_basic_info>.size)/4
+        
+        let result: kern_return_t = withUnsafeMutablePointer(to: &info) {
+            $0.withMemoryRebound(to: integer_t.self, capacity: 1) {
+                task_info(mach_task_self_, task_flavor_t(MACH_TASK_BASIC_INFO), $0, &count)
+            }
+        }
+        
+        guard result == KERN_SUCCESS else { return true }
+        
+        let usedMemoryGB = Double(info.resident_size) / (1024 * 1024 * 1024)
+        return usedMemoryGB > 4.0 // Threshold for memory pressure
+    }
+    
+    // Adaptive model loading
+    func adaptiveModelLoad() {
+        if checkMemoryPressure() {
+            // Use smaller model variant or unload model temporarily
+            unloadModel()
+        }
+    }
+}</div>
+
+                <h3>Batch Processing and Caching</h3>
+
+                <div class="code-block">
+class FastVLMCache {
+    private let cache = NSCache<NSString, MLMultiArray>()
+    private let maxCacheSize = 50 * 1024 * 1024 // 50MB
+    
+    init() {
+        cache.totalCostLimit = maxCacheSize
+    }
+    
+    func cacheFeatures(_ features: MLMultiArray, forKey key: String) {
+        let cost = features.count * MemoryLayout<Float>.size
+        cache.setObject(features, forKey: key as NSString, cost: cost)
+    }
+    
+    func getCachedFeatures(forKey key: String) -> MLMultiArray? {
+        return cache.object(forKey: key as NSString)
+    }
+}</div>
+
+                <h2><span class="step-number">6</span>Error Handling and Edge Cases</h2>
+
+                <div class="warning-box">
+                    <strong>Important:</strong> Robust error handling is essential for production apps using FastVLM. Consider device limitations, network connectivity, and user experience.
+                </div>
+
+                <div class="code-block">
+enum FastVLMError: Error, LocalizedError {
+    case modelNotLoaded
+    case imageProcessingFailed
+    case inferenceTimeout
+    case insufficientMemory
+    case unsupportedDevice
+    
+    var errorDescription: String? {
+        switch self {
+        case .modelNotLoaded:
+            return "FastVLM model could not be loaded"
+        case .imageProcessingFailed:
+            return "Failed to process input image"
+        case .inferenceTimeout:
+            return "Model inference timed out"
+        case .insufficientMemory:
+            return "Insufficient memory for model inference"
+        case .unsupportedDevice:
+            return "Device does not support FastVLM requirements"
+        }
+    }
+}
+
+// Device compatibility check
+func checkDeviceCompatibility() -> Bool {
+    guard #available(iOS 16.0, *) else { return false }
+    
+    // Check available memory
+    let physicalMemory = ProcessInfo.processInfo.physicalMemory
+    let minimumMemory: UInt64 = 4 * 1024 * 1024 * 1024 // 4GB
+    
+    return physicalMemory >= minimumMemory
+}</div>
+
+                <h2><span class="step-number">7</span>Testing and Validation</h2>
+
+                <p>Comprehensive testing ensures your FastVLM integration works reliably across different scenarios and devices.</p>
+
+                <h3>Unit Testing</h3>
+
+                <div class="code-block">
+import XCTest
+@testable import FastVLMApp
+
+class FastVLMEngineTests: XCTestCase {
+    
+    var engine: FastVLMInferenceEngine!
+    
+    override func setUpWithError() throws {
+        let modelManager = FastVLMModelManager(variant: .small)
+        engine = FastVLMInferenceEngine(modelManager: modelManager)
+    }
+    
+    func testImagePreprocessing() throws {
+        let testImage = UIImage(systemName: "photo")!
+        let processedImage = engine.preprocessImage(testImage)
+        
+        XCTAssertNotNil(processedImage)
+        // Add more specific assertions about image dimensions, format, etc.
+    }
+    
+    func testInferencePerformance() throws {
+        measure {
+            // Performance test for inference speed
+        }
+    }
+}</div>
+
+                <h2>Deployment Best Practices</h2>
+
+                <p>When preparing your FastVLM-powered app for production, consider these essential best practices:</p>
+
+                <h3>App Store Guidelines</h3>
+                <ul>
+                    <li><strong>Privacy Disclosure:</strong> Clearly explain AI processing in your privacy policy</li>
+                    <li><strong>Performance Claims:</strong> Be accurate about performance capabilities</li>
+                    <li><strong>Device Requirements:</strong> Clearly state minimum device requirements</li>
+                    <li><strong>Offline Functionality:</strong> Highlight on-device processing benefits</li>
+                </ul>
+
+                <h3>User Experience Considerations</h3>
+                <ul>
+                    <li><strong>Loading States:</strong> Provide clear feedback during model loading and inference</li>
+                    <li><strong>Progressive Enhancement:</strong> Gracefully degrade on older devices</li>
+                    <li><strong>Battery Management:</strong> Monitor and optimize power consumption</li>
+                    <li><strong>Accessibility:</strong> Ensure VoiceOver and other accessibility features work properly</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <strong>Performance Monitoring:</strong> Implement analytics to track inference times, memory usage, and crash rates across different devices and iOS versions.
+                </div>
+
+                <h2>Conclusion</h2>
+
+                <p>Implementing FastVLM in iOS applications opens up powerful possibilities for on-device AI experiences. By following this comprehensive guide, you'll be able to integrate efficient vision language capabilities while maintaining excellent performance and user experience.</p>
+
+                <p>Remember to always test thoroughly on target devices, optimize for memory usage, and provide clear feedback to users during AI processing. FastVLM's architecture is designed to make mobile AI deployment practical and efficient, enabling you to create innovative applications that push the boundaries of what's possible on mobile devices.</p>
+
+                <div class="highlight-box">
+                    <strong>Next Steps:</strong>
+                    <ul>
+                        <li>Experiment with different model variants to find the best fit for your use case</li>
+                        <li>Explore our <a href="optimizing-fastvlm-performance.html" style="color: #005A9C;">performance optimization guide</a> for advanced techniques</li>
+                        <li>Check out the <a href="fastvlm-vs-competitors.html" style="color: #005A9C;">comparison analysis</a> to understand FastVLM's advantages</li>
+                    </ul>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 fastvlm.site. All rights reserved.</p>
+            <p class="footer-links">
+                <a href="../privacy.html">Privacy Policy</a> | <a href="../terms.html">Terms of Service</a> | <a href="../contact.html">Contact Us</a>
+            </p>
+            <p>FastVLM: Redefining On-Device AI Efficiency.</p>
+        </div>
+    </footer>
+</body>
+</html>
