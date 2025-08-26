@@ -1,0 +1,24 @@
+User-agent: *
+Allow: /
+
+# Disallow access to any potential temporary or system files
+Disallow: /*~
+Disallow: /*.tmp
+Disallow: /*.log
+Disallow: /.git/
+Disallow: /.DS_Store
+
+# Allow search engines to crawl all important content
+Allow: /index.html
+Allow: /about.html
+Allow: /contact.html
+Allow: /privacy.html
+Allow: /terms.html
+Allow: /blog/
+Allow: /blog/*.html
+
+# Sitemap location
+Sitemap: https://fastvlm.site/sitemap.xml
+
+# Crawl delay for respectful crawling
+Crawl-delay: 1
